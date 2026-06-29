@@ -1,0 +1,28 @@
+# deps
+node_modules/
+.venv/
+*.egg-info/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# js/ts build
+dist/
+build/
+.next/
+.turbo/
+
+# env (never commit real secrets; *.example files ARE tracked)
+.env
+.env.local
+.env.*.local
+
+# lockfiles ARE tracked — uv.lock + pnpm-lock.yaml are committed on purpose
+# (do NOT add them here)
+
+# os/editor
+.DS_Store

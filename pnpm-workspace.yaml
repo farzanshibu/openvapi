@@ -1,0 +1,28 @@
+# Members enumerated explicitly (NOT packages/*) so pnpm never claims the
+# Python package at packages/database. uv owns that one.
+packages:
+  - apps/dashboard
+  - packages/ui
+  - packages/sdk
+  - packages/auth
+allowBuilds:
+  sharp: set this to true or false
+# ponytail: sharp is Next's optional production image optimizer; dev/build work
+# without its native build. Explicitly ack the skipped build so `pnpm install`
+# doesn't gate. Move sharp to onlyBuiltDependencies if you need image optimization.
+ignoredBuiltDependencies:
+  - sharp
+
+minimumReleaseAgeExclude:
+  - '@typescript/native-preview-darwin-arm64@7.0.0-dev.20260629.1'
+  - '@typescript/native-preview-darwin-x64@7.0.0-dev.20260629.1'
+  - '@typescript/native-preview-linux-arm64@7.0.0-dev.20260629.1'
+  - '@typescript/native-preview-linux-arm@7.0.0-dev.20260629.1'
+  - '@typescript/native-preview-linux-x64@7.0.0-dev.20260629.1'
+  - '@typescript/native-preview-win32-arm64@7.0.0-dev.20260629.1'
+  - '@typescript/native-preview-win32-x64@7.0.0-dev.20260629.1'
+  - '@typescript/native-preview@7.0.0-dev.20260629.1'
+
+# ponytail: turbo already gates on deps; pnpm's redundant pre-run install check
+# also trips the ignored-builds gate above. Turn it off so `pnpm -r <script>` runs.
+verifyDepsBeforeRun: false

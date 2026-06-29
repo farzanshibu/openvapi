@@ -1,0 +1,37 @@
+# Traefik static config (opt-in via the `proxy` compose profile).
+#
+# Dev: routes plain HTTP on :80.
+# Prod TLS: set DOMAIN + ACME email and serve :443. To activate, the compose
+# `traefik` service must also publish :443 and mount a persistent volume at
+# /letsencrypt (for acme.json). The ACME email is read from the env var
+# TRAEFIK_CERTIFICATESRESOLVERS_LETSENCRYPT_ACME_EMAIL (overrides the placeholder
+# below) so no real address is baked into the repo.
+entryPoints:
+  web:
+    address: ":80"
+    # Redirect HTTP→HTTPS in prod (no-op in dev when :443 isn't served).
+    http:
+      redirections:
+        entryPoint:
+          to: websecure
+          scheme: https
+  websecure:
+    address: ":443"
+
+providers:
+  docker:
+    exposedByDefault: false   # only containers with traefik.enable=true are routed
+
+certificatesResolvers:
+  letsencrypt:
+    acme:
+      email: admin@example.com   # override via TRAEFIK_CERTIFICATESRESOLVERS_LETSENCRYPT_ACME_EMAIL
+      storage: /letsencrypt/acme.json
+      httpChallenge:
+        entryPoint: web
+
+api:
+  dashboard: true
+  # Dev-only: dashboard on :8080 with no auth. In prod set insecure:false and
+  # expose it behind an authenticated websecure router.
+  insecure: true

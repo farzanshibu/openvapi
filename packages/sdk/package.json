@@ -1,0 +1,16 @@
+{
+  "name": "@openvapi/sdk",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "tsgo --noEmit",
+    "typecheck": "tsgo --noEmit"
+  },
+  "devDependencies": {
+    "@typescript/native-preview": "7.0.0-dev.20260629.1"
+  }
+}

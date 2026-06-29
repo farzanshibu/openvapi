@@ -1,0 +1,24 @@
+{
+  "name": "@openvapi/auth",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "tsgo --noEmit",
+    "typecheck": "tsgo --noEmit"
+  },
+  "dependencies": {
+    "@openvapi/sdk": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "19.2.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "19.2.7",
+    "@typescript/native-preview": "7.0.0-dev.20260629.1"
+  }
+}

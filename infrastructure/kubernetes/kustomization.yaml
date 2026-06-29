@@ -1,0 +1,28 @@
+# Minimal k8s base. Deployments carry resources + probes; replicas=2 each.
+# Set your registry/tag in ONE place via `images:` below (kustomize rewrites the
+# image of every Deployment). Secret `openvapi-env` is created out-of-band:
+#   kubectl create secret generic openvapi-env --from-env-file=.env -n openvapi
+#
+# Next steps (cluster-specific, intentionally not baked in): an Ingress/Gateway
+# for TLS termination and HorizontalPodAutoscalers. Add them as an overlay:
+#   overlays/prod/{ingress.yaml,hpa.yaml} + kustomization referencing ../../base.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: openvapi
+
+resources:
+  - namespace.yaml
+  - api-deployment.yaml
+  - worker-deployment.yaml
+  - dashboard-deployment.yaml
+
+# Override `newName` with your registry (e.g. ghcr.io/acme/openvapi-api) and
+# `newTag` with the CI build tag.
+images:
+  - name: openvapi-api
+    newTag: latest
+  - name: openvapi-worker
+    newTag: latest
+  - name: openvapi-dashboard
+    newTag: latest

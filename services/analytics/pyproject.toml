@@ -1,0 +1,15 @@
+[project]
+name = "openvapi-analytics"
+version = "0.1.0"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "openvapi-db",
+    "sqlalchemy[asyncio]>=2.0.51",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/openvapi_analytics"]

@@ -1,0 +1,35 @@
+# Virtual workspace root (no [project]) — just a coordinator. With no root
+# package, `uv sync` installs every member into the shared .venv, and `uv build`
+# is driven via `--all-packages`. ponytail: add [project] only if the root itself
+# ever needs to ship as a distributable.
+[tool.uv.workspace]
+members = [
+    "apps/api",
+    "apps/worker",
+    "services/rag",
+    "services/embeddings",
+    "services/transcription",
+    "services/analytics",
+    "packages/database",
+]
+
+[tool.uv.sources]
+openvapi-api = { workspace = true }
+openvapi-worker = { workspace = true }
+openvapi-db = { workspace = true }
+openvapi-rag = { workspace = true }
+openvapi-embeddings = { workspace = true }
+openvapi-transcription = { workspace = true }
+openvapi-analytics = { workspace = true }
+
+[dependency-groups]
+dev = ["ruff", "mypy"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+follow_imports = "silent"
+check_untyped_defs = false
+warn_unused_ignores = false
+warn_return_any = false
+disable_error_code = ["import-untyped"]

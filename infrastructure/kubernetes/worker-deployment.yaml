@@ -1,0 +1,35 @@
+# LiveKit Agents worker — outbound-only (dials LiveKit), no Service. Image set
+# centrally in kustomization.yaml (images:). Liveness uses a process check since
+# the worker serves no HTTP port.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: worker
+  template:
+    metadata:
+      labels:
+        app: worker
+    spec:
+      containers:
+        - name: worker
+          image: openvapi-worker:latest
+          envFrom:
+            - secretRef:
+                name: openvapi-env
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "2"
+              memory: 1Gi
+          livenessProbe:
+            exec:
+              command: ["pgrep", "-f", "openvapi_worker"]
+            initialDelaySeconds: 20
+            periodSeconds: 30

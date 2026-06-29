@@ -1,0 +1,33 @@
+[project]
+name = "openvapi-api"
+version = "0.1.0"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "fastapi>=0.138",
+    "uvicorn[standard]>=0.34",
+    "pydantic-settings>=2.14",
+    "python-dotenv>=1.0",
+    "celery>=5.6",
+    "redis>=5,<7",
+    "sqlalchemy[asyncio]>=2.0.51",
+    "asyncpg>=0.30",
+    "pyjwt>=2.10",
+    "bcrypt>=4.1",
+    "boto3>=1.34",
+    "pypdf>=4.0",
+    "python-docx>=1.1",
+    "python-multipart>=0.0.9",
+    "email-validator>=2.1",
+    "livekit-api>=1.0",
+    "openvapi-db",
+    "openvapi-rag",
+    "openvapi-embeddings",
+    "openvapi-analytics",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/openvapi_api"]
